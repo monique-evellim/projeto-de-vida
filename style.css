@@ -1,72 +1,144 @@
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&display=swap');
 
 :root {
-    --cor-de-fundo: #1E1E1E;
-    --verde: #6FFF57;
-    --branco: #FFFFFF;
-    --botao-ativo: #3A375E;
-    --botao-inativo: rgba(58, 55, 94, 0.5);
-    --texto-fundo: rgba(58, 55, 94, 0.3);
+    --cor-de-fundo: #0b0c10; /* Preto Profundo */
+    --neon-azul: #45a29e;   /* Azul Turquesa */
+    --neon-verde: #66fcf1;  /* Ciano Brilhante */
+    --neon-rosa: #ff0055;   /* Rosa Choque para detalhes */
+    --branco: #c5c6c7;
+    --botao-ativo: #1f2833;
+    --glass: rgba(255, 255, 255, 0.05);
 }
 
 body {
     background-color: var(--cor-de-fundo);
+    background-image: radial-gradient(circle at 50% 50%, #1f2833 0%, #0b0c10 100%);
     color: var(--branco);
     font-family: 'Chakra Petch', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
 }
-
 
 .conteudo-principal {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
-    max-width: 1200px;
-    width: 100%;
+    max-width: 900px;
+    width: 90%;
     margin: 0 auto;
+    padding: 2rem;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
 }
 
 .titulo-principal {
-    text-align: left;
-    width: 100%;
-    font-size: 32px;
+    font-size: clamp(24px, 5vw, 40px);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px var(--neon-verde);
 }
 
 .titulo-principal span {
-    color: var(--verde);
+    color: var(--neon-verde);
+    animation: piscar 1s infinite;
+}
+
+/* Animação do underline piscando */
+@keyframes piscar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
 }
 
 .botao {
     font-family: "Chakra Petch", sans-serif;
-    background-color: var(--botao-inativo);
+    background: var(--botao-ativo);
     color: var(--branco);
+    border: 1px solid var(--neon-azul);
+    padding: 1.2em;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.botao:hover {
+    color: var(--cor-de-fundo);
+    background-color: var(--neon-verde);
+    box-shadow: 0 0 20px var(--neon-verde);
+    transform: translateY(-3px);
+}
+
+/* Estilo para o botão ativo */
+.botao.ativo {
+    background-color: var(--neon-verde);
+    color: var(--cor-de-fundo);
+    border-color: var(--neon-verde);
+    box-shadow: 0 0 15px var(--neon-verde);
+}
+
+/* Ajustes para o contador que criamos no HTML */
+.contador {
     display: flex;
-    justify-content: center;
-    padding: 1em;
-    font-size: 18px;
-    align-items: center;
+    justify-content: space-around;
+    margin-top: 2rem;
     width: 100%;
-    border-bottom: 4px solid var(--botao-ativo);
-    border-left: 2px solid var(--botao-ativo);
-    border-right: 2px solid var(--botao-ativo);
-    border-top: none;
 }
 
-.botao:first-child {
-    border-radius: 40px 40px 0 0;
+.contador-digito {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    min-width: 80px;
+    border-bottom: 3px solid var(--neon-rosa);
 }
 
-.botoes {
-    display: block;
+.contador-digito-numero {
+    font-size: 2rem;
+    margin: 0;
+    color: var(--neon-rosa);
+    font-weight: bold;
 }
 
-/* código escondido */
+.contador-digito-texto {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    margin: 0;
+    opacity: 0.7;
+}
 
-@media screen and (min-width: 768px){
-    .botoes{
-        display:flex;
+/* Responsividade */
+@media screen and (min-width: 768px) {
+    .botoes {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
     }
+    
+    .botao {
+        border-radius: 0;
+    }
+
     .botao:first-child {
-    border-radius: 40px 0 0 0;
+        border-radius: 15px 0 0 15px;
+    }
+
+    .botao:last-child {
+        border-radius: 0 15px 15px 0;
     }
 }
